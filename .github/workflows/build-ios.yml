@@ -15,11 +15,13 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
-      - name: Install dependencies and sync Capacitor
+      - name: Install dependencies and rebuild iOS project on macOS
         run: |
+          rm -rf node_modules ios
           npm install
+          npx cap add ios
           npx cap sync ios
 
       - name: Build unsigned iOS app
@@ -28,6 +30,7 @@ jobs:
             -scheme App \
             -configuration Release \
             -sdk iphoneos \
+            -destination "generic/platform=iOS" \
             -archivePath build/App.xcarchive \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
